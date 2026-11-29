@@ -9,15 +9,23 @@ import java.time.format.DateTimeFormatter;
 
 public class TimeZoneCalc {
 
-        public static String getLocalTime(Person person) {
-            ZoneId zoneId = ZoneId.of(person.getTimeZone());
-            ZonedDateTime zonedDateTime = ZonedDateTime.now(zoneId);
-            //diff time zones in diff dates
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-            return zonedDateTime.format(formatter);
-        }
+    private static int startHour = 9;
+    private static int endHour = 21;
 
-        public static boolean isAvailable(Person person) {
+    public static void setAvailabilityHours(int start, int end) {
+        startHour = start;
+        endHour = end;
+    }
+
+    public static String getLocalTime(Person person) {
+        ZoneId zoneId = ZoneId.of(person.getTimeZone());
+        ZonedDateTime zonedDateTime = ZonedDateTime.now(zoneId);
+        //diff time zones in diff dates
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        return zonedDateTime.format(formatter);
+    }
+
+    public static boolean isAvailable(Person person) {
             // Simplified availability check
             ZoneId zoneId = ZoneId.of(person.getTimeZone());
             ZonedDateTime zonedDateTime = ZonedDateTime.now(zoneId);
@@ -25,7 +33,7 @@ public class TimeZoneCalc {
             int hour = zonedDateTime.getHour();
 
             //assume 9am to 9pm is a good time to call
-            if (hour >= 9 && hour < 21) {
+            if (hour >= startHour && hour < endHour) {
                 return true;
             } else {
                 return false;
