@@ -15,6 +15,10 @@ public class MapPanel extends JPanel {
 
     public MapPanel() {
         ImageIcon icon = new ImageIcon("images/WorldMap .png");
+        if (icon.getIconWidth() == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Unable to load the world map image.");
+        }
         mapImage = icon.getImage();
         people = new ArrayList<Person>();
         addMouseListener(new MouseListener() {
