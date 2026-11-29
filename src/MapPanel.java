@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
+import java.awt.event.*;
 
 /**
  * Uses Java Swing and AWT to display a world map
@@ -16,7 +17,60 @@ public class MapPanel extends JPanel {
         ImageIcon icon = new ImageIcon("images/WorldMap .png");
         mapImage = icon.getImage();
         people = new ArrayList<Person>();
+        addMouseListener(new MouseListener() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                showPersonDetails(e.getX(), e.getY());
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+            }
+        });
     }
+
+    private void showPersonDetails(int mouseX, int mouseY) {
+
+        for (Person person : people) {
+            int pinX = getXCoordinate(person.getLongitude());
+            int pinY = getYCoordinate(person.getLatitude());
+
+            //tolerance for clicking on the pin, since the pin is small
+            if (Math.abs(mouseX - pinX) <= 10
+                    && Math.abs(mouseY - pinY) <= 10) {
+
+                String availability;
+
+                if (TimeZoneCalc.isAvailable(person)) {
+                    availability = "Good time to call";
+                } else {
+                    availability = "Not a good time to call";
+                }
+
+                JOptionPane.showMessageDialog(this,
+                        "Name: " + person.getName()
+                        + "\nCity: " + person.getCity()
+                        + "\nLocal time: " + TimeZoneCalc.getLocalTime(person)
+                        + "\nAvailability: " + availability);
+
+                return;
+            }
+        }
+    }
+
+    
 
     public void addPerson(Person person) {
         people.add(person);
