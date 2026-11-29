@@ -6,7 +6,6 @@ WorldConnect is a Java project that helps people keep track of friends and famil
 
 A lot of my friends and family live in different countries, so I end up checking different time zones pretty often. Sometimes it is hard to know if it is too early or too late to call someone. I wanted to make something simple that makes that easier.
 
-## How It Works
 
 ## How It Works
 
@@ -59,18 +58,20 @@ Clicking on a pin displays the person's information, local time and availability
 Enter a person's name and city and click "Add Contact".
 
 **Example Input:**
-- Name: Alice
-- City: London
+- Name: Monalisa
+- City: Kuwait City
 
 **Example Output:**
-- Name: Alice
-- City: London
+- Name: Monalisa
+- City: Kuwait City
 - Local time: 14:30:00
 - Availability: Good time to call
 
 A green or red pin will appear on the world map depending on the person's local time. Clicking the pin displays their information.
 
 All added people are saved locally and loaded automatically when the application is reopened.
+<img width="793" height="497" alt="image" src="https://github.com/user-attachments/assets/181c0313-7d3d-4712-8a18-693f5719a034" />
+
 
 
 
