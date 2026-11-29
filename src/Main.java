@@ -53,6 +53,7 @@ public class Main {
 
                 try {
                     Person person = Geocoding.createPerson(name, city);
+                    Contact.saveContact(person);
                     map.addPerson(person);
 
                     nameField.setText("");
@@ -64,6 +65,15 @@ public class Main {
                 }
             }
         });
+
+        try {
+            for (Person person : Contact.loadContacts()) {
+                map.addPerson(person);
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(frame,
+                    "Unable to load saved contacts.");
+        }
 
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
