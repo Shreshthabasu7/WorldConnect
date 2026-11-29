@@ -8,47 +8,87 @@ A lot of my friends and family live in different countries, so I end up checking
 
 ## How It Works
 
-The user can add a person with their name, location, and time zone. The program will calculate their local time and show them as a pin on a world map.
+## How It Works
 
-- Green pin = good time to call
-- Red pin = probably not a good time to call
-- Clicking a pin will show the person's name, location, and local time
+The user enters a person's name and city through the graphical user interface. The program uses the Open-Meteo Geocoding API to retrieve the city's latitude, longitude and time zone.
 
-The program will also save the people that were added so they can be loaded again later.
+Using the Java Date and Time API, the program calculates the person's local time and determines whether it is a good time to call. The person is then displayed as a green or red pin on the world map.
 
-![System diagram](systems diagram.png)
+Clicking on a pin displays the person's information, local time and availability. The program also saves previously added people in a local text file so that their information is not lost when the application is closed.
+
+### System Diagram
+
+![System Diagram](systems%20diagram.png)
 
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries:** `java.time`
-- **External tools:** Git and GitHub
-- **API:** I may use `HttpClient` with a public time zone or location API
-- **Data storage:** CSV or text file
+- **Libraries:** Java Swing, AWT, java.time, java.io, java.net, java.util
+- **External tools:** Git, Github, and VS Code
+- **API:** Open-Meteo Geocoding API using URLConnection to retrieve coordinates and time zones
+- **Data storage:** text file
 
-## Setup
+## Setup Instructions
 
-```bash
-git clone https://github.com/Shreshthabasu7/WorldConnect
-cd WorldConnect
-```
+### Requirements
+- Java JDK 17 or above
+- Git
+- Internet connection
+- A computer that supports Java Swing
 
-The project is still being planned, so I will add the rest of the setup instructions once I start building it.
+### Steps
 
-## Usage
+1. Clone the repository and open the project folder:
+   ```bash
+   git clone https://github.com/Shreshthabasu7/WorldConnect.git
+   cd WorldConnect
+   ```
 
-The user will open the program and see the saved people on a world map. The pin color will show if it is a good time to call, and the user can select a pin to see more information about that person.
+2. Compile the Java files:
+   ```bash
+   javac src/*.java
+   ```
 
-```bash
-# More run instructions will be added once the program is built.
-```
+3. Run the application:
+   ```bash
+   java -cp src Main
+   ```
+
+### Example Usage
+
+Enter a person's name and city and click "Add Contact".
+
+**Example Input:**
+- Name: Alice
+- City: London
+
+**Example Output:**
+- Name: Alice
+- City: London
+- Local time: 14:30:00
+- Availability: Good time to call
+
+A green or red pin will appear on the world map depending on the person's local time. Clicking the pin displays their information.
+
+All added people are saved locally and loaded automatically when the application is reopened.
+
+
 
 ## Roadmap
 
-- [ ] Find a good time for a group call
+### MVP
+- [x] Add a person with their name, location and time zone
+- [x] Calculate and display each person's local time
+- [x] Display people as pins on a world map
+- [x] Change pin colors based on call availability
+- [x] Display person details by clicking on a pin
+- [x] Save and load previously added people
+
+### V2.0 and Future Features
+- [ ] Find the best time for a group call
 - [ ] Add birthdays and important dates
-- [ ] Add reminders
-- [ ] Add more detailed availability times
+- [ ] Send availability reminders
+- [ ] Allow users to customize their availability hours
 
 ## Author
 
