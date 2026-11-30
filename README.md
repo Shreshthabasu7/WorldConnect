@@ -91,6 +91,10 @@ All added people are saved locally and loaded automatically when the application
 - [ ] Send availability reminders
 - [ ] Allow users to customize their availability hours
 
+## Demo
+
+[WorldConnect Video Walkthrough](https://youtu.be/NYv-1htrqp4)
+
 ## Author
 
 Shreshtha Basu  
